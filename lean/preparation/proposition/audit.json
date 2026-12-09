@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero contrast the density is a positive scalar times the identity and the weighted trace is that same multiple of the ordinary trace.",
+      "clause": "weighted-trace",
+      "conclusion": "The real-valued function is exactly the paper's weighted ordinary matrix trace at every input of the relative violation.",
+      "definitions": "Matrix.trace sums the two diagonal entries of ρ times X. Cyclicity gives Tr(ρX) = Tr(ρ^(1/2) X ρ^(1/2)), so projecting to the real part preserves its value on the positive definite arguments.",
+      "dependencies": "Mathlib matrix multiplication and trace implement the unnormalized trace. Complex.re extracts the value in the real field used for the quotient.",
+      "hypotheses": "The density and all three trace arguments are positive definite. The spectral mean is positive definite by invertible Hermitian congruence.",
+      "nonvacuity": "The congruence ρ^(1/2) X ρ^(1/2) is positive definite, so its eigenvalues have strictly positive sum.",
+      "quantifiers": "For each permitted density, the same trace functional is evaluated at each of A, B and their spectral mean.",
+      "scope_and_credit": "The weighted trace follows §§3.1 and 5.11 of Abed, Nikolaeva and Novikov, including the arbitrary positive scale of the density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X and Y may have repeated positive eigenvalues, including scalar matrices. The functional calculus still gives those same spectral powers.",
+      "clause": "geometric-mean",
+      "conclusion": "Both square-root factors of X and the inner congruence occur in the same multiplication order as the formula in the manuscript.",
+      "definitions": "The matrix power uses the continuous functional calculus of the real function t ↦ t^p, giving the positive square root and its inverse at exponents 1/2 and −1/2.",
+      "dependencies": "The target's two Mathlib imports supply matrix order and the continuous functional calculus with real powers used by itemSixMatrixPower.",
+      "hypotheses": "The positive spectra of X and Y make negative half powers well defined. Congruence by the invertible X^(−1/2) preserves positive definiteness of Y.",
+      "nonvacuity": "For X and Y both the identity, the formula gives the identity. Every matrix whose square root is used has positive spectrum on the admitted domain.",
+      "quantifiers": "For every admissible pair the ordinary geometric mean is evaluated with X equal to the inverse of A and Y equal to B.",
+      "scope_and_credit": "This is the unweighted geometric mean used in the authors' definition in §5.11. Its role here is to form A inverse geometric mean B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes noncommuting positive definite inputs and specializes to A at B = A. Rank-deficient limiting inputs lie at the boundary of the allowed domain.",
+      "clause": "spectral-geometric-mean",
+      "conclusion": "The implemented expression is exactly A natural B, with A at the center and the same factor S on its two sides.",
+      "definitions": "S is the positive square root of the ordinary geometric mean of A inverse and B. S A S is the outer congruence in the paper.",
+      "dependencies": "The expression uses the ordinary mean and the positive half power from the target. Matrix inverse agrees with the genuine inverse on positive definite A.",
+      "hypotheses": "A is invertible by positive definiteness. A inverse and B are positive definite, so S is Hermitian and invertible.",
+      "nonvacuity": "An invertible congruence of positive definite A is positive definite. Choosing A = B = I gives spectral mean I.",
+      "quantifiers": "Each pair of independently chosen positive definite complex qubit matrices A and B contributes one spectral mean to the quotient.",
+      "scope_and_credit": "Section 5.11 specifies the mean for this item. The trace characterization itself is cited as [21] in Table 3 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal input matrices contribute zero. Positive definite families may approach a singular boundary while each quotient still comes from an admissible pair.",
+      "clause": "fixed-density-supremum",
+      "conclusion": "The first real sSup yields the largest relative violation in the supremum sense. It is the raw ratio supremum c₆(ρ) shifted by one.",
+      "definitions": "The set consists of (L − R)/R with L the weighted trace of the spectral mean and R the real square root of the product of the two weighted input traces.",
+      "dependencies": "The quotient depends on the preceding trace and mean definitions and on Real.sqrt. Nonemptiness and boundedness give the intended real sSup.",
+      "hypotheses": "The enclosing density condition and the two PosDef witnesses ensure both weighted input traces are strictly positive and justify division by R.",
+      "nonvacuity": "The identity pair yields zero and Proposition 5.43 gives a finite upper bound κ(ρ) − 1 for each fixed positive definite density.",
+      "quantifiers": "At each fixed positive definite density the existential witnesses enumerate all independently varying positive definite complex 2 × 2 pairs.",
+      "scope_and_credit": "Section 3.4 and Table 3 item 6 specify this normalization. Proposition 5.43 supplies the authors' prior bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal eigenvalues give contrast zero. A vanishing smallest eigenvalue would give contrast one for a nonzero density and is excluded by PosDef.",
+      "clause": "spectral-contrast",
+      "conclusion": "The numerator is M − m and the denominator is M + m. The ratio is unchanged when both eigenvalues are multiplied by the same positive scalar.",
+      "definitions": "For a Hermitian complex matrix the real spectrum is the finite nonempty set of real eigenvalues. Its sSup and sInf are the largest and smallest eigenvalues.",
+      "dependencies": "Mathlib real spectrum and conditional extrema on a finite nonempty eigenvalue set give this definition its spectral meaning.",
+      "hypotheses": "Positive definiteness gives M ≥ m > 0. This makes M + m positive and constrains the contrast to the interval [0, 1).",
+      "nonvacuity": "The diagonal density with entries 1 + δ and 1 − δ is positive definite and has contrast δ for each permitted real parameter.",
+      "quantifiers": "The contrast is computed for every density eligible for the outer supremum, using that density's own spectral endpoints.",
+      "scope_and_credit": "Sections 3.1–3.2 define the authors' contrast and its use for faithful matrix densities. Neither input matrix receives a separate contrast condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The slice at δ = 0 contains every positive scalar density. Each slice with δ strictly below 1 preserves a positive smaller eigenvalue.",
+      "clause": "contrast-envelope",
+      "conclusion": "The second real sSup recovers V₂(δ) over all such densities, with input matrix restrictions already accounted for inside V(ρ).",
+      "definitions": "The witness is a complex qubit matrix ρ. The real number admitted to the set is the previously defined itemSixViolation evaluated at that density.",
+      "dependencies": "This supremum depends on itemSixContrast and itemSixViolation. Real conditional completeness applies because the slice is nonempty and bounded above.",
+      "hypotheses": "The density is positive definite at any positive scale. The contrast equality imposes the sole constraint beyond positivity and fixed dimension.",
+      "nonvacuity": "The diagonal witness with eigenvalues 1 ± δ makes the outer set nonempty. Proposition 5.43 bounds it by (1 + δ)/(1 − δ) − 1 uniformly in that slice.",
+      "quantifiers": "For each real δ in the stated interval the outer existential ranges over densities of exactly that contrast, after taking each inner supremum.",
+      "scope_and_credit": "The envelope is the one-contrast quantity in §3.4. Section 3.8 and the separate item 8 conjecture concern prescribed input contrasts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At δ = 0 the formula is zero, as the tracial inequality and the identity pair show. The formula is quantified only up to the strict faithful endpoint δ < 1.",
+      "clause": "universal-sharp-equality",
+      "conclusion": "The equality asks for both a universal upper bound by G − 1 and a matching lower bound for the envelope through admissible values. Attainment is a separate question.",
+      "definitions": "Table 2 writes G = (1 − δ²)^(−1/2). On the permitted interval this equals one divided by the positive real square root of 1 − δ².",
+      "dependencies": "The proposition is an equality in ℝ using the defined envelope and Real.sqrt. It is self-contained given the two stated Mathlib imports.",
+      "hypotheses": "The parameter bounds imply 1 − δ² > 0. Positivity and the original domain of the density and inputs are encoded in the two supremum sets.",
+      "nonvacuity": "For every allowed δ the slice contains diag(1 + δ, 1 − δ) and its quotient set contains zero. Proposition 5.43 supplies finite bounds for both suprema.",
+      "quantifiers": "The proposition universally quantifies over every real δ satisfying both 0 ≤ δ and δ < 1, with the dimension fixed to two by the envelope.",
+      "scope_and_credit": "Abed, Nikolaeva and Novikov propose this equality in Conjecture 11.1 item 6 and restate it after Proposition 5.43. That proposition proves G − 1 ≤ V₂ ≤ κ − 1. The complete equality is proved by the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e0d8b45b006fff64d522195fbe9411e8c3ff7ce03077aca52a6fb757f9f1aed",
+  "repository": "lean4human/L4H-20261209-093901-81FB-QubitSpectralGeometricMeanEnvelope",
+  "reviewer_operation": "site-review-s4o5_dW1_RZSjT9dxURYxGSDXKREstpeYagTjHMV_EU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the complete frozen statement and all the substantive ingredients of Conjecture 11.1 item 6 in arXiv:2610.34388v1. The matrix and trace conventions come from §3.1, contrast and G from §3.2 and Table 2, the two real suprema and normalizer from §3.4 and Table 3, and the two means and admissible inputs from §5.11. The relative quotient uses an ordinary weighted trace with positive denominator and no density scale restriction. Both real sets are nonempty and bounded above at every permitted contrast. The universal equality retains the scalar endpoint δ = 0 and the strict upper bound δ < 1. The authors' Proposition 5.43 provides partial bounds. The pinned TrureTuring declaration establishes the equality, including the matching lower bound approached by admissible pairs.",
+  "source_digest": "bd2fdd1dc24128b083eb1c9881bf2468d0cc6aa9ff1e156d61c69d0e9fcc63be",
+  "target_id": "proposition"
+}
