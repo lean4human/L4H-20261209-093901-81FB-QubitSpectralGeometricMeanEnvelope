@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M_2(\\mathbb C)$ be the space of complex $2\\times2$ matrices and write $\\phi_\\rho(X)=\\operatorname{Tr}(\\rho X)$.",
+      "id": "weighted-trace",
+      "lean_fragment": "noncomputable def itemSixTrace (ρ X : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (ρ * X).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2},",
+      "id": "geometric-mean",
+      "lean_fragment": "  itemSixMatrixPower X (1 / 2) *\n    itemSixMatrixPower (itemSixMatrixPower X (-1 / 2) * Y * itemSixMatrixPower X (-1 / 2))\n      (1 / 2) *\n    itemSixMatrixPower X (1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A\\natural B=(A^{-1}\\#B)^{1/2}A(A^{-1}\\#B)^{1/2}.",
+      "id": "spectral-geometric-mean",
+      "lean_fragment": "  let S := itemSixMatrixPower (itemSixGeometricMean A⁻¹ B) (1 / 2)\n  S * A * S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V(\\rho)=\\sup_{A,B>0}\n\\frac{\\phi_\\rho(A\\natural B)-\\sqrt{\\phi_\\rho(A)\\phi_\\rho(B)}}\n     {\\sqrt{\\phi_\\rho(A)\\phi_\\rho(B)}}.",
+      "id": "fixed-density-supremum",
+      "lean_fragment": "  sSup {q : ℝ | ∃ (A B : Matrix (Fin 2) (Fin 2) ℂ), A.PosDef ∧ B.PosDef ∧\n    q = ((itemSixTrace ρ (itemSixSpectralMean A B)) -\n      Real.sqrt (itemSixTrace ρ A * itemSixTrace ρ B)) /\n      Real.sqrt (itemSixTrace ρ A * itemSixTrace ρ B)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M=\\lambda_{\\max}(\\rho)$ and $m=\\lambda_{\\min}(\\rho)$. The Michelson contrast of $\\rho$ is $\\operatorname{OMC}(\\rho)=(M-m)/(M+m)$.",
+      "id": "spectral-contrast",
+      "lean_fragment": "  (sSup (spectrum ℝ ρ) - sInf (spectrum ℝ ρ)) /\n    (sSup (spectrum ℝ ρ) + sInf (spectrum ℝ ρ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_2(\\delta)=\\sup_{\\rho>0,\\ \\operatorname{OMC}(\\rho)=\\delta}V(\\rho).",
+      "id": "contrast-envelope",
+      "lean_fragment": "  sSup {q : ℝ | ∃ (ρ : Matrix (Fin 2) (Fin 2) ℂ), ρ.PosDef ∧\n    itemSixContrast ρ = δ ∧ q = itemSixViolation ρ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real $0\\le\\delta<1$,\n$$\nV_2(\\delta)=\\frac{1}{\\sqrt{1-\\delta^2}}-1?\n$$",
+      "id": "universal-sharp-equality",
+      "lean_fragment": "  ∀ (δ : ℝ), 0 ≤ δ → δ < 1 → itemSixEnvelope δ = 1 / Real.sqrt (1 - δ ^ 2) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf2afc58bbc3413e433016e4c9eafc05860b2c26",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition models the original quotient and both real suprema, including the trace case at zero contrast and arbitrary positive scaling of the density.",
+      "credit": "Sami Abdullah Abed, Irina Nikolaeva and Andrej Novikov pose the equality in arXiv:2610.34388v1, Conjecture 11.1 item 6, p. 57, and restate it after Proposition 5.43, p. 32. Their Proposition 5.43 supplies bounds and a limiting lower-bound construction. TrureTuring's AbedNikolaevaNovikovItemSix.result at 837f9c718ae0607cf45876459311ba4677717d22 proves the complete qubit equality.",
+      "motivation": "The envelope measures the sharp relative failure of the spectral geometric mean trace inequality in dimension two at each faithful density contrast.",
+      "statement": "Let $M_2(\\mathbb C)$ be the space of complex $2\\times2$ matrices and write $\\phi_\\rho(X)=\\operatorname{Tr}(\\rho X)$. For positive definite matrices $X,Y$, define the geometric mean $X\\#Y$ and the spectral geometric mean $A\\natural B$ by\n$$\nX\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2},\n\\qquad\nA\\natural B=(A^{-1}\\#B)^{1/2}A(A^{-1}\\#B)^{1/2}.\n$$\nFor each positive definite density $\\rho$, let\n$$\nV(\\rho)=\\sup_{A,B>0}\n\\frac{\\phi_\\rho(A\\natural B)-\\sqrt{\\phi_\\rho(A)\\phi_\\rho(B)}}\n     {\\sqrt{\\phi_\\rho(A)\\phi_\\rho(B)}}.\n$$\nWrite $M=\\lambda_{\\max}(\\rho)$ and $m=\\lambda_{\\min}(\\rho)$. The Michelson contrast of $\\rho$ is $\\operatorname{OMC}(\\rho)=(M-m)/(M+m)$. For $0\\le\\delta<1$ define\n$$\nV_2(\\delta)=\\sup_{\\rho>0,\\ \\operatorname{OMC}(\\rho)=\\delta}V(\\rho).\n$$\nIs it true that for every real $0\\le\\delta<1$,\n$$\nV_2(\\delta)=\\frac{1}{\\sqrt{1-\\delta^2}}-1?\n$$",
+      "title": "Sharp qubit envelope for the spectral geometric mean trace inequality"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留原商式和两层实数上确界，涵盖零对比度的迹情形及密度的任意正尺度。",
+      "credit": "Sami Abdullah Abed、Irina Nikolaeva 和 Andrej Novikov 在 arXiv:2610.34388v1 第 57 页猜想 11.1 第 6 项提出等式，在第 32 页命题 5.43 后重述该猜想。原文命题 5.43 给出上下界及逼近下界的构造。完整二维等式见 TrureTuring 提交 837f9c718ae0607cf45876459311ba4677717d22 的 AbedNikolaevaNovikovItemSix.result。",
+      "motivation": "该包络给出二维复矩阵中谱几何平均迹不等式在每个正定密度对比度下的精确相对违背量。",
+      "statement": "设 $M_2(\\mathbb C)$ 为 $2\\times2$ 复矩阵空间，记 $\\phi_\\rho(X)=\\operatorname{Tr}(\\rho X)$。对正定矩阵，定义几何平均 $X\\#Y$ 与谱几何平均 $A\\natural B$ 为\n$$\nX\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2},\n\\qquad\nA\\natural B=(A^{-1}\\#B)^{1/2}A(A^{-1}\\#B)^{1/2}.\n$$\n对每个正定密度 $\\rho$，定义\n$$\nV(\\rho)=\\sup_{A,B>0}\n\\frac{\\phi_\\rho(A\\natural B)-\\sqrt{\\phi_\\rho(A)\\phi_\\rho(B)}}\n     {\\sqrt{\\phi_\\rho(A)\\phi_\\rho(B)}}.\n$$\n记 $M=\\lambda_{\\max}(\\rho)$、$m=\\lambda_{\\min}(\\rho)$，则 $\\rho$ 的米歇尔逊对比度为 $\\operatorname{OMC}(\\rho)=(M-m)/(M+m)$。对 $0\\le\\delta<1$，定义\n$$\nV_2(\\delta)=\\sup_{\\rho>0,\\ \\operatorname{OMC}(\\rho)=\\delta}V(\\rho).\n$$\n是否对每个实数 $\\delta$（$0\\le\\delta<1$）都有\n$$\nV_2(\\delta)=\\frac{1}{\\sqrt{1-\\delta^2}}-1?\n$$",
+      "title": "二维复矩阵谱几何平均迹不等式的精确包络"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-093901-81FB-QubitSpectralGeometricMeanEnvelope",
+  "review_scope": {
+    "boundary_cases": "At δ = 0 the density is scalar, the unnormalized trace inequality holds and the identity pair gives equality. The δ = 1 boundary requires a singular density and lies outside the quantified interval.",
+    "correspondence": {
+      "conclusion": "For every such δ, the sharp relative violation has real supremum V₂(δ) = (1 − δ²)^(−1/2) − 1.",
+      "correspondence": "Functional calculus gives the source's spectral powers on positive spectra. The weighted traces are real and positive by cyclicity and positive definite congruence. The two sSup sets reproduce the order of optimization in §3.4.",
+      "definitions": "Sections 3.1–3.4, Table 3 item 6 and §5.11 fix the ordinary weighted trace, spectral extrema, functional calculus means, relative quotient and nested envelopes.",
+      "hypotheses": "The real parameter satisfies 0 ≤ δ < 1. A, B and ρ are positive definite complex 2 × 2 matrices, with OMC(ρ) = δ and no constraint on the positive scale of ρ.",
+      "reviewer": "site-review-s4o5_dW1_RZSjT9dxURYxGSDXKREstpeYagTjHMV_EU",
+      "scope": "The qubit envelope and the faithful density range are the precise scope of Conjecture 11.1 item 6. The high-dimensional envelope, input contrast thresholds and fixed-density constants in general finite von Neumann algebras have separate source coordinates.",
+      "source_statement": "arXiv:2610.34388v1, p. 57, §11.1, Conjecture 11.1 item 6, V₂ = G − 1. The sentence after Proposition 5.43 on p. 32 restates the conjecture in dimension two."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix order, real continuous functional calculus, spectra, trace and real supremum. The fixed TrureTuring file supplies the later proof of the equality and is absent from the frozen target imports.",
+    "domains": "The parameter, trace values, quotient and suprema are real. The density and both independent inputs are square matrices indexed by Fin 2 over ℂ.",
+    "nonvacuity": "The identity pair gives an admissible quotient of zero for every density. The diagonal density with entries 1 + δ and 1 − δ gives each allowed contrast. Proposition 5.43 gives a finite bound on the inner and outer sets via κ = (1 + δ)/(1 − δ).",
+    "preparer": "site-publication-cf2afc58bbc3413e433016e4c9eafc05860b2c26",
+    "reviewer": "site-review-s4o5_dW1_RZSjT9dxURYxGSDXKREstpeYagTjHMV_EU",
+    "source_sha256": "bd2fdd1dc24128b083eb1c9881bf2468d0cc6aa9ff1e156d61c69d0e9fcc63be",
+    "target_digest": "d16b150fea5d710b8744cf809317c0f2a9abe1bee59e2bc077f93644ee67cc15"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sami Abdullah Abed",
+      "Irina Nikolaeva",
+      "Andrej Novikov"
+    ],
+    "locator": "§11.1, Conjecture 11.1, p. 57, “V₂ = G − 1 for item 6”. Restated in §5.11, p. 32, after Proposition 5.43.",
+    "path": "README.md",
+    "prior_credit": "Abed, Nikolaeva and Novikov prove the lower bound G − 1 by a limit of positive definite inputs and the upper bound κ − 1 in Proposition 5.43, pp. 31–32. The TrureTuring declaration AbedNikolaevaNovikovItemSix.result at 837f9c718ae0607cf45876459311ba4677717d22 proves the full qubit envelope equality.",
+    "revision": "cf2afc58bbc3413e433016e4c9eafc05860b2c26",
+    "sha256": "bd2fdd1dc24128b083eb1c9881bf2468d0cc6aa9ff1e156d61c69d0e9fcc63be"
+  },
+  "source_digest": "bd2fdd1dc24128b083eb1c9881bf2468d0cc6aa9ff1e156d61c69d0e9fcc63be",
+  "sources": {
+    "README.md": {
+      "sha256": "bd2fdd1dc24128b083eb1c9881bf2468d0cc6aa9ff1e156d61c69d0e9fcc63be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\n/-- Real spectral powers, used here on positive definite matrices. -/\nnoncomputable def itemSixMatrixPower (X : Matrix (Fin 2) (Fin 2) ℂ) (p : ℝ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  cfc (fun t : ℝ => t ^ p) X\n\n/-- The ordinary geometric mean of the two matrices. -/\nnoncomputable def itemSixGeometricMean (X Y : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  itemSixMatrixPower X (1 / 2) *\n    itemSixMatrixPower (itemSixMatrixPower X (-1 / 2) * Y * itemSixMatrixPower X (-1 / 2))\n      (1 / 2) *\n    itemSixMatrixPower X (1 / 2)\n\n/-- The spectral geometric mean `A ♮ B` from Section 5.11. -/\nnoncomputable def itemSixSpectralMean (A B : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  let S := itemSixMatrixPower (itemSixGeometricMean A⁻¹ B) (1 / 2)\n  S * A * S\n\n/-- The Michelson contrast of a positive definite density. -/\nnoncomputable def itemSixContrast (ρ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (sSup (spectrum ℝ ρ) - sInf (spectrum ℝ ρ)) /\n    (sSup (spectrum ℝ ρ) + sInf (spectrum ℝ ρ))\n\n/-- The real trace of `ρ * X`, with the ordinary unnormalized trace. -/\nnoncomputable def itemSixTrace (ρ X : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (ρ * X).trace.re\n\n/-- The supremum of the relative violation at a fixed positive definite density. -/\nnoncomputable def itemSixViolation (ρ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  sSup {q : ℝ | ∃ (A B : Matrix (Fin 2) (Fin 2) ℂ), A.PosDef ∧ B.PosDef ∧\n    q = ((itemSixTrace ρ (itemSixSpectralMean A B)) -\n      Real.sqrt (itemSixTrace ρ A * itemSixTrace ρ B)) /\n      Real.sqrt (itemSixTrace ρ A * itemSixTrace ρ B)}\n\n/-- The outer supremum over positive definite densities at contrast `δ`. -/\nnoncomputable def itemSixEnvelope (δ : ℝ) : ℝ :=\n  sSup {q : ℝ | ∃ (ρ : Matrix (Fin 2) (Fin 2) ℂ), ρ.PosDef ∧\n    itemSixContrast ρ = δ ∧ q = itemSixViolation ρ}\n\n/-- Abed–Nikolaeva–Novikov, Conjecture 11.1, item 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (δ : ℝ), 0 ≤ δ → δ < 1 → itemSixEnvelope δ = 1 / Real.sqrt (1 - δ ^ 2) - 1\n",
+    "state": "preparing",
+    "target_digest": "d16b150fea5d710b8744cf809317c0f2a9abe1bee59e2bc077f93644ee67cc15"
+  },
+  "target_id": "proposition"
+}
