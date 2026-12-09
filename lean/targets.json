@@ -24,6 +24,30 @@
           "value": "该公式给出二维谱几何平均迹不等式在每个正定密度对比度下的相对违背量上确界。"
         }
       },
+      "review": {
+        "boundary_cases": "At δ = 0 the density is scalar, the unnormalized trace inequality holds and the identity pair gives equality. The δ = 1 boundary requires a singular density and lies outside the quantified interval.",
+        "correspondence": {
+          "conclusion": "For every such δ, the sharp relative violation has real supremum V₂(δ) = (1 − δ²)^(−1/2) − 1.",
+          "correspondence": "Functional calculus gives the source's spectral powers on positive spectra. The weighted traces are real and positive by cyclicity and positive definite congruence. The two sSup sets reproduce the order of optimization in §3.4.",
+          "definitions": "Sections 3.1–3.4, Table 3 item 6 and §5.11 fix the ordinary weighted trace, spectral extrema, functional calculus means, relative quotient and nested envelopes.",
+          "hypotheses": "The real parameter satisfies 0 ≤ δ < 1. A, B and ρ are positive definite complex 2 × 2 matrices, with OMC(ρ) = δ and no constraint on the positive scale of ρ.",
+          "reviewer": "site-review-s4o5_dW1_RZSjT9dxURYxGSDXKREstpeYagTjHMV_EU",
+          "scope": "The qubit envelope and the faithful density range are the precise scope of Conjecture 11.1 item 6. The high-dimensional envelope, input contrast thresholds and fixed-density constants in general finite von Neumann algebras have separate source coordinates.",
+          "source_statement": "arXiv:2610.34388v1, p. 57, §11.1, Conjecture 11.1 item 6, V₂ = G − 1. The sentence after Proposition 5.43 on p. 32 restates the conjecture in dimension two."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix order, real continuous functional calculus, spectra, trace and real supremum. The fixed TrureTuring file supplies the later proof of the equality and is absent from the frozen target imports.",
+        "domains": "The parameter, trace values, quotient and suprema are real. The density and both independent inputs are square matrices indexed by Fin 2 over ℂ.",
+        "evidence": {
+          "audit_sha256": "fe914ae10a8ab4ef4db48c9649d82c77ba00f1ec5083c45ce84d95edc16f410b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e0d8b45b006fff64d522195fbe9411e8c3ff7ce03077aca52a6fb757f9f1aed"
+        },
+        "nonvacuity": "The identity pair gives an admissible quotient of zero for every density. The diagonal density with entries 1 + δ and 1 − δ gives each allowed contrast. Proposition 5.43 gives a finite bound on the inner and outer sets via κ = (1 + δ)/(1 − δ).",
+        "preparer": "site-publication-cf2afc58bbc3413e433016e4c9eafc05860b2c26",
+        "reviewer": "site-review-s4o5_dW1_RZSjT9dxURYxGSDXKREstpeYagTjHMV_EU",
+        "source_sha256": "bd2fdd1dc24128b083eb1c9881bf2468d0cc6aa9ff1e156d61c69d0e9fcc63be",
+        "target_digest": "d16b150fea5d710b8744cf809317c0f2a9abe1bee59e2bc077f93644ee67cc15"
+      },
       "source": {
         "authors": [
           "Sami Abdullah Abed",
@@ -36,7 +60,7 @@
         "revision": "cf2afc58bbc3413e433016e4c9eafc05860b2c26",
         "sha256": "bd2fdd1dc24128b083eb1c9881bf2468d0cc6aa9ff1e156d61c69d0e9fcc63be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d16b150fea5d710b8744cf809317c0f2a9abe1bee59e2bc077f93644ee67cc15"
     }
   }
